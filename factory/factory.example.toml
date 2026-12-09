@@ -1,0 +1,26 @@
+# Put this file as factory.toml in the TARGET repo. `factory add-project` reads it.
+
+max_open_prs = 3
+daily_budget_usd = 25
+
+# Extra risk globs on top of the built-in defaults (see engine/policy.py).
+[risk]
+high = ["src/payments/**"]
+low = ["src/**/*.stories.tsx"]
+
+# Low tier auto-merges by default. Medium needs a preview_url so the Verifier can check it.
+# High tier never auto-merges.
+[auto_merge]
+low = true
+medium = false
+
+# Harness per agent ("claude-code", "codex", "gemini"); "default" applies to the rest.
+[harness]
+default = "claude-code"
+# reviewer = "codex"
+
+[models]
+# builder = "claude-opus-5-5"
+
+# preview_url = "https://myapp-git-{branch}.vercel.app"
+# production_url = "https://myapp.example.com"
